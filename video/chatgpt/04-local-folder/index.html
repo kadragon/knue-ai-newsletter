@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920,height=1080">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js">
+</script>
+<style>@font-face{font-family:Pretendard;src:url(assets/fonts/PretendardVariable.woff2) format("woff2-variations");font-weight:45 920}
+*{box-sizing:border-box;margin:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#f7f9fc;color:#172638;font-family:Pretendard,sans-serif}
+#root{width:1920px;height:1080px;position:relative}
+.scene{position:absolute;inset:0;padding:200px 130px 110px;background:#f7f9fc;opacity:0}
+.tag{position:absolute;top:50px;left:130px;font-size:28px;letter-spacing:2px;color:var(--accent);z-index:10;font-weight:750}
+.steps{position:absolute;top:40px;right:130px;display:flex;gap:12px;z-index:10}
+.chip{display:flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border-radius:999px;background:#e8edf3;color:#617083;font-size:28px;font-weight:700}
+.chip i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#cfd8e3;color:#3c4b5d}
+.chip.on{background:var(--accent);color:white}.chip.on i{background:white;color:var(--accent)}
+.foot{position:absolute;bottom:38px;left:130px;font-size:28px;color:#617083;z-index:10}
+.progress{position:absolute;bottom:0;left:0;width:100%;height:10px;background:var(--accent);transform-origin:left;z-index:11}
+.kicker{font-size:32px;font-weight:800;color:var(--accent);margin-bottom:12px}
+h1{font-size:80px;line-height:1.3;letter-spacing:-3px;margin:10px 0 30px}h2{font-size:58px;line-height:1.25;margin-bottom:34px;letter-spacing:-2px}p{font-size:36px;line-height:1.55}
+.lead{font-size:44px;font-weight:650;line-height:1.5}
+.accent{color:var(--accent)}
+.cards{display:flex;gap:28px;margin:36px 0}
+.card{flex:1;background:white;border:2px solid #dce3eb;border-radius:24px;padding:34px 36px}
+.card b{display:block;font-size:40px;margin-bottom:16px}
+.card p{font-size:32px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:var(--accent);color:white;font-size:32px;font-weight:800;margin-bottom:18px}
+.note{font-size:30px;color:#526379;line-height:1.5;margin-top:22px}
+.illus{font-size:28px;color:#617083;margin-top:18px}
+.browser{width:1300px;margin:30px auto 0;background:white;border:2px solid #d9e0e8;border-radius:22px;overflow:hidden}
+.browser .bar{display:flex;align-items:center;gap:14px;padding:22px 28px;background:#eef2f6}
+.browser .dot{width:18px;height:18px;border-radius:50%;background:#c6cfda}
+.browser .url{flex:1;margin-left:18px;background:white;border:2px solid #d9e0e8;border-radius:14px;padding:16px 26px;font-size:46px;font-weight:700;letter-spacing:.5px}
+.browser .body{padding:40px 48px;font-size:32px;color:#526379}
+.os{flex:1;background:white;border:3px solid #dce3eb;border-radius:24px;padding:36px;text-align:center}
+.os b{display:block;font-size:46px;margin-bottom:14px}
+.os p{font-size:30px;color:#526379}
+.os .btn{display:inline-block;margin-top:22px;padding:14px 30px;border-radius:12px;background:#172638;color:white;font-size:30px;font-weight:700}
+.flow{display:flex;gap:22px;align-items:stretch;margin:30px 0}
+.flow .card{display:flex;flex-direction:column}
+.arrow{align-self:center;font-size:52px;color:var(--accent);font-weight:800}
+.frame{position:relative;display:block;width:fit-content;margin:0 auto;overflow:hidden;border-radius:18px}
+.zoom{position:relative;display:block}
+.shot{display:block;object-fit:contain;max-width:100%;border:2px solid #d9e0e8;border-radius:18px;background:white}
+.box{position:absolute;outline:4px solid #d22323;outline-offset:3px;border-radius:8px;box-shadow:0 0 0 9999px rgba(23,38,56,.12)}
+.split{display:flex;gap:60px;align-items:center}
+.split>div{flex:1}
+.warn{background:#fff6ec;border-left:8px solid #d97a1a;border-radius:12px;padding:28px 34px}
+.warn b{display:block;font-size:36px;margin-bottom:12px}
+.warn p{font-size:32px}
+.prompt{background:white;border:2px solid #dce3eb;border-radius:22px;padding:36px 40px;margin:26px 0}
+.prompt .label{display:inline-block;font-size:28px;font-weight:750;color:#7a4b00;background:#ffe9b8;border-radius:8px;padding:6px 14px;margin-bottom:16px}
+.prompt p{font-size:42px;line-height:1.5;font-weight:600}
+.check{list-style:none;padding:0;margin:30px 0}
+.check li{font-size:38px;line-height:1.5;background:white;border:2px solid #dce3eb;border-radius:20px;padding:26px 34px 26px 96px;margin-bottom:22px;position:relative}
+.check li:before{content:"✓";position:absolute;left:34px;top:24px;font-size:42px;font-weight:800;color:var(--accent)}
+.caption{font-size:28px;margin-top:16px;color:#526379;text-align:center}
+.source{font-size:28px;color:#526379;margin-top:22px}</style>
+</head>
+<body style="--accent:#087c60">
+<div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1920" data-height="1080">
+<audio id="background-music" src="assets/audio/background.wav" data-start="0" data-duration="60" data-track-index="1"></audio>
+<div class="tag">KNUE AI GUIDE / ChatGPT / VOL.04</div>
+<div class="steps"><span class="chip" id="c0"><i>1</i>이점</span><span class="chip" id="c1"><i>2</i>설치</span><span class="chip" id="c2"><i>3</i>폴더 연결</span><span class="chip" id="c3"><i>4</i>기초 예시</span></div>
+<section class="scene clip" id="s0" data-start="0" data-duration="8" data-track-index="0">
+<div class="kicker">1 · 데스크톱 앱을 쓰면 좋은 점</div>
+<h1>내 자료를 읽고<br>결과를 새 파일로</h1>
+<div class="cards">
+<div class="card"><b>자료에 근거한 답변</b><p>원고와 선행연구를 함께 주면<br>서론의 주장을 원문과 대조할 수 있습니다.</p></div>
+<div class="card"><b>결과를 새 파일로 저장</b><p>검토 결과를 새 메모로 만들어<br>작업 폴더에 바로 저장할 수 있습니다.</p></div>
+</div>
+</section>
+<section class="scene clip" id="s-context" data-start="8" data-duration="6" data-track-index="0">
+<div class="kicker">1 · 데스크톱 앱을 쓰면 좋은 점</div>
+<h2>컨텍스트 엔지니어링</h2>
+<p class="lead">AI가 답하는 데 필요한 맥락을 골라 주는 방법입니다.</p>
+<div class="cards">
+<div class="card"><b>읽을 자료</b><p>원고와 선행연구</p></div>
+<div class="card"><b>비교할 범위</b><p>서론의 인용 주장 하나</p></div>
+<div class="card"><b>받고 싶은 답</b><p>근거 파일명과 쪽수</p></div>
+</div>
+</section>
+<section class="scene clip" id="s1" data-start="14" data-duration="5" data-track-index="0">
+<div class="kicker">2-1 · 공식 다운로드 페이지 열기</div>
+<h2>브라우저 주소창에 아래 주소를 입력하세요</h2>
+<div class="browser"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">chatgpt.com/download</span></div>
+<div class="body">OpenAI의 공식 ChatGPT 다운로드 페이지입니다.</div></div>
+<p class="illus">설명용 그림 · 실제 페이지 디자인은 다를 수 있습니다.</p>
+</section>
+<section class="scene clip" id="s2" data-start="19" data-duration="5" data-track-index="0">
+<div class="kicker">2-2 · 내 컴퓨터의 운영체제 고르기</div>
+<h2>페이지가 내 운영체제에 맞는 버튼을 보여 줍니다</h2>
+<div class="cards">
+<div class="os"><b>macOS</b><p>Mac에서 열면 이 버튼이 보입니다</p><span class="btn">macOS용 다운로드</span></div>
+<div class="os"><b>Windows</b><p>Windows PC에서 열면 이 버튼이 보입니다</p><span class="btn">Windows용 다운로드</span></div>
+</div>
+<p class="note">버튼 이름의 운영체제가 내 컴퓨터와 같은지 확인하고 누르세요.</p>
+</section>
+<section class="scene clip" id="s3" data-start="24" data-duration="6" data-track-index="0">
+<div class="kicker">2-3 · 설치하고 학교 계정으로 로그인</div>
+<h2>받은 파일을 열어 설치한 뒤 로그인하세요</h2>
+<div class="flow">
+<div class="card"><span class="num">1</span><b>설치 파일 열기</b><p>다운로드 폴더에서 받은 파일을 열어 설치를 마칩니다.</p></div>
+<span class="arrow">→</span>
+<div class="card"><span class="num">2</span><b>앱 실행</b><p>Mac은 응용 프로그램 폴더,<br>Windows는 시작 메뉴에서 엽니다.</p></div>
+<span class="arrow">→</span>
+<div class="card"><span class="num">3</span><b>로그인</b><p>학교에서 제공한 ChatGPT Business 계정으로 로그인합니다.</p></div>
+</div>
+<p class="note">로그인하면 설치 단계가 끝납니다.</p>
+</section>
+<section class="scene clip" id="s4" data-start="30" data-duration="8" data-track-index="0">
+<div class="kicker">3-1 · 프로젝트 → 로컬 프로젝트 추가</div>
+<h2>‘논문’ 폴더로 로컬 프로젝트를 만드세요</h2>
+<div class="split"><div><span class="frame"><img class="shot" src="assets/screens/folder.png" style="height:480px">
+<span class="box" style="left:85.8%;top:89.8%;width:12%;height:6.2%"></span></span>
+<p class="caption">위쪽 폴더 이름 ‘논문’ 확인 → 오른쪽 아래 ‘선택’</p></div><div><div class="warn"><b>고르기 전에 확인하세요</b>
+<p>새 폴더에 필요한 사본만 넣으세요.<br>개인정보가 담긴 자료는 하위 폴더까지 확인해 폴더 밖에 두세요.</p></div>
+<p class="note">이미 로컬 프로젝트가 있다면 프로젝트 편집 → 폴더 추가를 고르세요.</p></div></div>
+</section>
+<section class="scene clip" id="s5" data-start="38" data-duration="7" data-track-index="0">
+<div class="kicker">3-2 · 작업 모드 고르기</div>
+<h2>그 프로젝트의 새 채팅에서 Work → Local</h2>
+<span class="frame"><span class="zoom" style="transform-origin:61.6% 6.9%">
+<img class="shot" src="assets/screens/desktop.png" style="height:540px">
+<span class="box" style="left:58.5%;top:4.8%;width:6.3%;height:4.1%;outline-width:2px;outline-offset:1px"></span>
+</span></span>
+<p class="caption">작업 위치를 물으면 내 컴퓨터에서 작업하는 <b>Local</b>을 고르세요.</p>
+</section>
+<section class="scene clip" id="s6" data-start="45" data-duration="8" data-track-index="0">
+<div class="kicker">4-1 · 컨텍스트 엔지니어링</div>
+<h2>서론에서 인용한 내용을 원문과 대조하세요</h2>
+<div class="prompt"><span class="label">교육용 예시</span>
+<p>“‘논문 초안’ 서론에서 문헌을 인용해 뒷받침한 주장 하나를 ‘선행연구’ 폴더의 원문과 대조해 줘. 근거가 나온 파일명과 쪽수를 알려 줘. 찾지 못했으면 확인하지 못했다고 적어 줘.”</p></div>
+<p class="note">함께 볼 자료와 비교할 범위를 알려 주세요. ‘논문 초안’은 실제 파일 이름으로 바꾸세요.</p>
+</section>
+<section class="scene clip" id="s7" data-start="53" data-duration="7" data-track-index="0">
+<div class="kicker">4-2 · 근거 확인과 저장</div>
+<h2>원문을 확인하고 결과를 남기세요</h2>
+<ul class="check">
+<li>답에 적힌 원문을 열어 서론의 주장을 뒷받침하는지 확인하세요.</li>
+<li>필요하면 확인한 내용을 새 검토 메모로 저장해 달라고 요청하세요.</li>
+</ul>
+<p class="source">KNUE AI GUIDE · ChatGPT · VOL.04 · 자세한 설명과 출처는 4호 본문에서 확인하세요.</p>
+</section>
+<div class="foot">한국교원대학교 정보전산원 · 2026.11.19 확인 기준</div>
+<div class="progress">
+</div>
+</div>
+<script>const tl=gsap.timeline({paused:true});
+const scenes=[["s0",0],["s-context",0],["s1",1],["s2",1],["s3",1],["s4",2],["s5",2],["s6",3],["s7",3]];
+const total=60;
+scenes.forEach(([id,step])=>{
+  const scene=document.getElementById(id);
+  const start=Number(scene.dataset.start);
+  const end=start+Number(scene.dataset.duration);
+  tl.set(scene,{opacity:1},start);
+  tl.from(scene.children,{y:18,opacity:0,duration:0.45,stagger:0.06},start+0.1);
+  tl.set(scene,{opacity:0},end);
+  tl.set(".chip",{attr:{class:"chip"}},start);
+  tl.set("#c"+step,{attr:{class:"chip on"}},start);
+});
+document.querySelectorAll(".box").forEach(box=>{
+  const start=Number(box.closest(".scene").dataset.start);
+  tl.fromTo(box,{opacity:0,scale:1.5},{opacity:1,scale:1,duration:0.5,ease:"back.out(2)"},start+0.9);
+  tl.to(box,{scale:1.08,duration:0.5,yoyo:true,repeat:3,ease:"sine.inOut"},start+1.5);
+});
+tl.to("#s5 .zoom",{scale:2.6,duration:1.2,ease:"power2.inOut"},38+2.6);
+tl.fromTo(".progress",{scaleX:0},{scaleX:1,duration:total,ease:"none"},0);window.__timelines={main:tl};
+tl.seek(0);</script>
+</body>
+</html>
