@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useRef, useState } from 'react';
 
 interface Props {
   title: string;
@@ -9,6 +9,8 @@ interface Props {
 }
 
 export default function DecisionRehearsal({ title, moments, draft, choices, revision }: Props) {
+  const group = useId();
+  const firstChoice = useRef<HTMLInputElement>(null);
   const [choice, setChoice] = useState<number | null>(null);
 
   return (
@@ -30,16 +32,18 @@ export default function DecisionRehearsal({ title, moments, draft, choices, revi
           <p className="text-sm font-bold text-amber-900">검토할 초안</p>
           <p className="mt-1">{draft}</p>
         </div>
-        <p className="mt-5 font-bold">교수님이라면 어떻게 하시겠어요?</p>
-        <div className="mt-3 grid gap-2 sm:grid-cols-2">
-          {choices.map(([label], index) => (
-            <button key={label} type="button" aria-pressed={choice === index}
-              onClick={() => setChoice(index)}
-              className="cursor-pointer rounded-lg border border-stone-400 px-3 py-3 font-semibold hover:border-ink aria-pressed:bg-ink aria-pressed:text-white">
-              {label}
-            </button>
-          ))}
-        </div>
+        <fieldset className="mt-5">
+          <legend className="font-bold">교수님이라면 어떻게 하시겠어요?</legend>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {choices.map(([label], index) => (
+              <label key={label} className="flex cursor-pointer items-center gap-2 rounded-lg border border-stone-400 px-3 py-3 font-semibold hover:border-ink has-checked:bg-ink has-checked:text-white focus-within:outline-2 focus-within:outline-offset-2">
+                <input type="radio" name={group} ref={index === 0 ? firstChoice : undefined}
+                  checked={choice === index} onChange={() => setChoice(index)} />
+                {label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
         <div role="status" aria-atomic="true">
           {choice !== null && (
             <div className="mt-4">
@@ -50,7 +54,7 @@ export default function DecisionRehearsal({ title, moments, draft, choices, revi
         </div>
         {choice !== null && (
           <button type="button" className="mt-3 cursor-pointer py-2 text-sm underline underline-offset-4"
-            onClick={() => setChoice(null)}>다시 판단하기</button>
+            onClick={() => { setChoice(null); firstChoice.current?.focus(); }}>다시 판단하기</button>
         )}
       </div>
     </section>
