@@ -1,0 +1,51 @@
+---
+// verified-against: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet, 2026-12-13
+// Brief bubbles: https://claude.com/static/duet/r1a-hero-plate.png, 2026-12-13
+// Setup and review are explanatory diagrams, not localized controls.
+import Frame from '../Frame.astro';
+
+interface Props { scene: 'setup' | 'brief' }
+const setup = Astro.props.scene === 'setup';
+---
+<Frame fluid tone="claude" caption={setup ? 'Duet 시작 순서 · 교육용 예시' : '아침 브리프와 발송 전 검토 · 교육용 예시'}>
+  {setup ? (
+    <div class="grid gap-3 p-4 text-sm">
+      <div class="flex items-center gap-3 rounded-full border border-stone-300 bg-white px-4 py-2">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/>
+        </svg>
+        claude.ai/duet
+      </div>
+      <div class="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 px-1">
+        <span class="font-semibold text-[#93462c]">접속</span>
+        <span>학교 계정으로 로그인</span>
+        <span class="font-semibold text-[#93462c]">연결</span>
+        <div class="flex flex-wrap gap-1.5">
+          {['Gmail', 'Google Calendar'].map(app => (
+            <span class="rounded-lg border border-stone-300 bg-white px-2 py-1">{app}</span>
+          ))}
+        </div>
+      </div>
+      <div class="ml-5 justify-self-end rounded-2xl rounded-br-sm bg-[#e7ded0] px-4 py-3">
+        오늘 일정과 답장할 메일을 함께 정리해 줘.
+      </div>
+    </div>
+  ) : (
+    <div class="grid gap-2 bg-[#faf9f6] p-4 text-sm">
+      <div class="text-center text-xs text-stone-600">목요일 오전 7:30</div>
+      <div class="mr-5 justify-self-start rounded-2xl bg-[#ededea] px-4 py-3">
+        오늘 오전 10시 회의가 있어요. 장소가 바뀌었다는 메일에 아직 답하지 않으셨어요.
+      </div>
+      <div class="mr-5 justify-self-start rounded-2xl bg-[#ededea] px-4 py-3">
+        답장 초안을 준비했어요.
+        <div class="mt-2 rounded-lg bg-white px-3 py-2">“장소 변경 확인했습니다. 10시에 2층 회의실에서 뵙겠습니다.”</div>
+      </div>
+      <div class="mt-1 flex items-start gap-2 border-t border-stone-300 pt-3 text-[#83422c]">
+        <svg aria-hidden="true" class="mt-0.5 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/>
+        </svg>
+        발송을 승인하기 전에 원문에서 장소와 받는 사람을 확인하세요.
+      </div>
+    </div>
+  )}
+</Frame>
