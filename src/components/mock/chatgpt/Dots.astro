@@ -1,0 +1,54 @@
+---
+// verified-against: https://help.openai.com/en/articles/20001530-getting-started-with-your-dot, 2026-12-13
+import Frame from '../Frame.astro';
+import Icon from './Icon.astro';
+
+interface Props { scene: 'setup' | 'activity' }
+const setup = Astro.props.scene === 'setup';
+---
+<Frame fluid caption={setup ? 'dot 만들기와 첫 요청 · 앱 연결 경로는 모바일 앱 기준입니다' : '반복 작업의 진행 내역과 실제 일정을 대조하는 방법'}>
+  <div class="space-y-4 p-4 text-sm leading-relaxed text-neutral-900 sm:p-6">
+    <div class="flex items-center gap-3">
+      <svg class="size-10 shrink-0" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="20" fill="#d1fae5" />
+        <path d="M8 26V10l7 5a17 17 0 0 1 10 0l7-5v16q-12 10-24 0" fill="#065f46" />
+        <path d="M15 20v2m10-2v2m-7 3q2 2 4 0" stroke="white" stroke-width="2" stroke-linecap="round" fill="none" />
+      </svg>
+      <strong>{setup ? '이름과 캐릭터 정하기' : '대화 상단의 아바타 → Activity'}</strong>
+      <span class="ml-auto shrink-0 text-xs text-neutral-600">교육용 예시</span>
+    </div>
+    {setup ? (
+      <>
+        <div class="rounded-xl bg-neutral-100 p-4">
+          <div class="flex flex-wrap items-center gap-2 font-medium">
+            <Icon name="gear" /> dot 프로필 → Customize → Plugins
+          </div>
+          <p class="mt-1 text-neutral-600">캘린더를 고르고 어떤 일정을 읽거나 바꿀 수 있는지 확인합니다.</p>
+        </div>
+        <div class="rounded-2xl border border-neutral-300 px-4 py-3 shadow-sm">
+          매일 한국 시간 오전 8시에 겹치는 일정을 알려 줘. 없으면 ‘충돌 없음’이라고만 해 줘. 일정은 바꾸지 마.
+          <div class="mt-2 flex items-center justify-between" aria-hidden="true">
+            <Icon name="plus" class="size-5" />
+            <Icon name="arrow-up" class="size-7 rounded-full bg-black p-1 text-white" />
+          </div>
+        </div>
+      </>
+    ) : (
+      <>
+        <div class="flex items-center gap-2 border-y border-neutral-200 py-3 font-medium">
+          <Icon name="clock" /> 매일 오전 8시 · 일정 점검
+        </div>
+        <div class="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1.5 text-xs">
+          <span>10:00–11:00</span>
+          <span class="w-2/3 rounded-md bg-sky-100 px-2 py-1.5 text-sky-900">기획 회의</span>
+          <span>10:30–11:30</span>
+          <span class="ml-[33.333%] rounded-md bg-amber-100 px-2 py-1.5 text-amber-900">자료 검토</span>
+        </div>
+        <p><strong>10시 30분부터 30분간 겹칩니다.</strong> 일정을 변경하지 않았습니다.</p>
+        <div class="ml-auto w-fit rounded-2xl bg-neutral-100 px-4 py-2">
+          시간 조율 메일 초안만 여기 써 줘. 발송은 내가 할게.
+        </div>
+      </>
+    )}
+  </div>
+</Frame>
