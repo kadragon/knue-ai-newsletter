@@ -1,6 +1,5 @@
 ---
 // verified-against: https://help.openai.com/en/articles/20001530-getting-started-with-your-dot, 2026-12-13
-// Conceptual sequence using documented English menu labels, not a replica of the app layout.
 import Frame from '../Frame.astro';
 import Icon from './Icon.astro';
 
@@ -27,7 +26,7 @@ const setup = Astro.props.scene === 'setup';
           <p class="mt-1 text-neutral-600">캘린더를 고르고 어떤 일정을 읽거나 바꿀 수 있는지 확인합니다.</p>
         </div>
         <div class="rounded-2xl border border-neutral-300 px-4 py-3 shadow-sm">
-          매일 아침 8시에 오늘 겹치는 일정을 알려 줘. 일정은 바꾸지 마.
+          매일 한국 시간 오전 8시에 겹치는 일정을 알려 줘. 없으면 ‘충돌 없음’이라고만 해 줘. 일정은 바꾸지 마.
           <div class="mt-2 flex items-center justify-between" aria-hidden="true">
             <Icon name="plus" class="size-5" />
             <Icon name="arrow-up" class="size-7 rounded-full bg-black p-1 text-white" />
@@ -47,7 +46,7 @@ const setup = Astro.props.scene === 'setup';
         </div>
         <p><strong>10시 30분부터 30분간 겹칩니다.</strong> 일정을 변경하지 않았습니다.</p>
         <div class="ml-auto w-fit rounded-2xl bg-neutral-100 px-4 py-2">
-          시간 조율 메일을 써 줘. 보내기 전에 꼭 내 승인을 받아.
+          시간 조율 메일 초안만 여기 써 줘. 발송은 내가 할게.
         </div>
       </>
     )}
