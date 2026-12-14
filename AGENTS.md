@@ -13,6 +13,11 @@ email newsletter that links into it. Greenfield — no code yet; the agreed desi
 | `docs/plan-facts.md` | Before writing plan limits, model availability, or mockups from live account screens |
 | `docs/email-style.md` | Before drafting an issue email; approved subject, structure, and Korean wording |
 
+## Task Queue
+
+- The task queue lives in GitHub issues labeled `task-queue`; use the agent-home `task-next`
+  workflow with its GitHub backend to select and manage queued work.
+
 ## Working with Existing Code
 
 - **Public vs. member-only content.** The site is deployed publicly on GitHub Pages. Never put member-only guidance, license keys, account credentials, internal URLs, or
