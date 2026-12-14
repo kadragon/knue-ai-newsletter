@@ -2,10 +2,10 @@
 tool: claude
 vol: 5
 year: 2026
-title: "Claude Duet으로 아침 메일과 일정 정리하기"
-description: "밤사이 온 메일 중 오늘 답할 것과 회의 전에 읽을 자료를 한눈에 확인하세요. 아침 요약을 받아 보고 답장 초안까지 맡겨 봅니다."
-emailIntro: "학교에서 제공하는 Claude Team에서 Claude Duet을 열어 보세요. 연결한 메일과 달력을 바탕으로 아침마다 중요한 일을 먼저 알려 줍니다. 어떤 앱을 연결하고 답장 발송은 어떻게 직접 결정할지 그림으로 안내합니다."
-lastVerified: 2026-12-13
+title: "Claude Duet과 보낸 하루"
+description: "Claude Duet은 연결한 메일과 달력을 살펴보고 챙길 일을 먼저 알려 주는 비서입니다. 앱을 닫아도 일을 계속합니다."
+emailIntro: "오후 회의 장소가 301호로 바뀌었는데 달력에는 여전히 201호로 적혀 있다면요? 학교에서 제공하는 Claude Team의 Duet이 변경 메일을 찾아 알려 주고 답장 초안까지 준비하는 과정을 하루 일정에 따라 살펴봅니다."
+lastVerified: 2026-12-14
 sources:
   - https://support.claude.com/en/articles/17631495-get-started-with-claude-duet
   - https://claude.com/resources/articles/claude-duet-safety-privacy-and-security
@@ -17,38 +17,55 @@ sources:
 import DecisionRehearsal from '../../../components/DecisionRehearsal';
 import Duet from '../../../components/mock/claude/Duet.astro';
 
-## 아침에 메일함을 열기 전에
+<dl className="not-prose grid gap-3 leading-relaxed sm:grid-cols-2 sm:gap-6">
+  <div>
+    <dt className="font-bold text-stone-600">Claude 채팅에서는</dt>
+    <dd>회의실이 어디냐고 물으면 Claude가 메일을 찾아 답합니다. 보통은 거기서 대화가 끝납니다.</dd>
+  </div>
+  <div>
+    <dt className="font-bold text-[#93462c]">Duet에서는</dt>
+    <dd>아침 일정을 알려 준 뒤에도 메일을 살핍니다. 회의실이 바뀌면 Duet이 먼저 말을 겁니다.</dd>
+  </div>
+</dl>
 
-오늘 오전 10시 회의가 잡혀 있습니다. 밤사이 회의 장소가 바뀌었다는 메일이 왔지만 달력에는 여전히 예전 장소가 적혀 있습니다. **어디로 가야 하는지, 누구에게 답해야 하는지** 한곳에서 볼 수 있을까요?
+<aside className="not-prose mt-5 space-y-2 rounded-xl border border-stone-200 bg-white p-4 text-sm leading-relaxed">
+  <strong>자주 하는 오해</strong>
+  <p><b>메일이 오면 바로 알려 주나요?</b> Duet은 몇 시간 간격으로 앱을 확인합니다. 회의 직전이라면 메일을 직접 보세요.</p>
+  <p><b>약속도 알아서 잡나요?</b> 달력이 비어 있어도 상대의 답을 받아야 약속이 정해집니다. 앱 연결과 메일 발송·결제 승인은 별개입니다. 연결을 끊어도 이미 읽은 정보는 남을 수 있습니다.</p>
+</aside>
 
-평소 Claude 채팅에서는 내가 대화를 열고 변경 사항을 찾아 달라고 합니다. [Claude Duet](https://claude.com/product/claude-duet)은 연결한 앱을 주기적으로 살펴보고 **먼저 말을 거는 업무 도우미(에이전트)**입니다. 아침에 중요한 일과 준비할 자료를 추려 보내는 요약을 **아침 브리프**라고 합니다.
+## 오후 3시 회의는 몇 호실에서?
+
+[Duet](https://claude.com/product/claude-duet)은 아침마다 그날 챙길 일을 추려 보냅니다. 이 **아침 브리프**와 한 시간쯤 뒤에 온 메시지를 비교해 보세요.
 
 <Duet scene="brief" />
 
-Duet은 자체 클라우드 컴퓨터와 브라우저를 사용합니다. 앱을 닫은 뒤에도 자료를 찾거나 답장 초안을 준비할 수 있습니다. 브리프를 읽다가 같은 대화에서 답장을 다듬고, 진행 중인 일은 **Tasks** 탭에서 확인하세요. 연결된 앱은 몇 시간 간격으로 확인하므로 급한 변경은 원래 메일과 달력에서도 확인하세요.
+달력만 봤다면 201호로 갈 뻔했지요. 답장 초안에 틀린 곳이 있으면 같은 대화에서 고쳐 달라고 하세요.
 
-[Claude 공식 YouTube · 하루 동안 Duet과 주고받는 메시지 보기](https://www.youtube.com/watch?v=GdhaI9s6Unc)
+[Claude 공식 영상 · 하루 동안 Duet과 주고받는 메시지 보기](https://www.youtube.com/watch?v=GdhaI9s6Unc)
 
-## 처음에는 오늘 일정 하나만 확인하세요
+## 처음에는 달력만 연결해 보세요
 
-1. 학교 **Claude Team** 계정으로 [웹에서 Duet](https://claude.ai/duet)을 엽니다.
-2. Claude 설정에서 **커넥터** 목록을 확인합니다. 기존에 연결한 앱과 메모리가 이어집니다. 달력이 이미 연결돼 있다면 계정이 맞는지 확인하고, 새로 연결할 때는 앱이 읽거나 변경할 수 있는 범위를 먼저 살핍니다.
-3. 아래 문장을 대화창에 입력합니다. 결과에서 첫 일정의 시간과 준비물을 달력 원문과 대조해 보세요.
+학교 **Claude Team** 계정으로 [Duet](https://claude.ai/duet)을 여세요. [학교에서 Duet을 켜 두어야](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) 쓸 수 있습니다.
+
+Claude 설정에서 **커넥터**를 열어 보세요. Duet은 기존에 연결한 앱과 메모리도 함께 씁니다. 달력이 이미 연결돼 있으면 계정을 확인하세요. 새로 연결할 때는 어떤 일정을 읽고 바꿀 수 있는지 먼저 살펴보세요.
 
 <Duet scene="setup" />
 
-**교육용 예시 · 달력을 연결한 뒤 첫 요청**
+**교육용 예시 · 오늘 남은 일정 확인하기**
 
 ```text
 오늘 남은 일정 중 가장 이른 것 하나를 찾아 줘. 시작 시각과 장소, 준비물을 세 줄로 정리해 줘. 달력에 없는 정보는 ‘확인 필요’로 표시하고 일정은 바꾸지 마.
 ```
+
+달력을 열어 시간과 장소가 맞는지 확인해 보세요. 시간이 걸리는 일이라면 창을 닫아도 됩니다. Duet이 클라우드 컴퓨터와 브라우저에서 일을 이어 갑니다. 나중에 **Tasks** 탭을 열면 어디까지 했는지, 내 답을 기다리는 일이 있는지 알 수 있습니다.
 
 ## 어떤 앱을 연결할까요?
 
 [공식 시작 안내](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)에 나온 앱 중 자주 하는 일에 맞춰 하나씩 고르세요.
 
 - **Google Calendar**에서 회의 시각과 장소를 확인하고 일정 사이에 여유가 있는지 살핍니다.
-- **Gmail**을 더하면 회의 시간을 바꾸자는 메일을 달력과 대조하고, 아직 답하지 않은 연락을 추릴 수 있습니다.
+- **Gmail**을 더하면 회의 시간을 바꾸자는 메일을 달력과 대조하고 아직 답하지 않은 연락을 추릴 수 있습니다.
 - **Google Drive**에서는 회의 안건과 관련된 문서를 찾아 미리 읽을 부분을 요약합니다.
 - **Slack**에서는 긴 대화 중 나에게 온 질문과 이미 결정된 일을 나눠 봅니다.
 
