@@ -73,6 +73,7 @@ const { title = '따라 하기' } = Astro.props;
     }
 
     async moveTo(el: HTMLElement) {
+      const token = this.run;
       // Reveal the active control for both playback and manual step navigation.
       const box = el.closest<HTMLElement>('.overflow-x-auto');
       if (box) {
@@ -88,6 +89,7 @@ const { title = '따라 하기' } = Astro.props;
       this.cursor.style.opacity = '1';
       this.cursor.style.transform = `translate(${x}px, ${y}px)`;
       await sleep(750);
+      if (token !== this.run) return;
       const dot = document.createElement('span');
       dot.className = 'wt-ripple pointer-events-none absolute z-20 h-8 w-8 rounded-full bg-amber-400';
       dot.style.left = `${x + 4}px`; dot.style.top = `${y + 4}px`;
@@ -107,7 +109,6 @@ const { title = '따라 하기' } = Astro.props;
         t.node.data += c;
         await sleep(step);
       }
-      t.node.data = t.text;
       holder.classList.remove('wt-caret');
     }
 
