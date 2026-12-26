@@ -1,3 +1,8 @@
 overrides:
   # GHSA-rj75-hqrm-r3gf: @tailwindcss/typography pins 6.0.10
   postcss-selector-parser@<6.1.5: ^6.1.5
+  # css-what and domutils advisories: svgo 4.1.0 (via astro) still pins the old majors.
+  # Drop these three once svgo depends on css-select 7.
+  css-select@<7.0.0: ^7.0.0
+  css-what@<8.1.0: ^8.1.0
+  domutils@<4.1.0: ^4.1.0
